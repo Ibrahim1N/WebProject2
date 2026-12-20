@@ -1,9 +1,12 @@
+import Layout from './components/Layout.jsx'
+import DiscoverPage from './pages/DiscoverPage.jsx'
+
+// Only one page for now. React Router replaces this once there are more pages.
 function App() {
   return (
-    <main className="app">
-      <h1>CampusShare</h1>
-      <p>Lend, borrow and rent university community resources.</p>
-    </main>
+    <Layout>
+      <DiscoverPage />
+    </Layout>
   )
 }
 

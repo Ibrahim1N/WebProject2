@@ -21,3 +21,33 @@ body {
   margin: 0 auto;
   padding: 1.5rem 1rem;
 }
+
+/* Bare layout only, no real styling yet. The borders just make the empty boxes visible. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.header-user {
+  margin-left: auto;
+}
+
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.listing-card {
+  min-height: 220px;
+  border: 1px dashed #9ca3af;
+}
