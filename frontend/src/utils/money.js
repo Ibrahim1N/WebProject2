@@ -11,7 +11,8 @@ export function formatMoney(qepik, { freeLabel = true } = {}) {
 
 // what the user types in AZN -> qəpik for the API
 export function toQepik(azn) {
-  if (azn === '' || azn === null || azn === undefined) return null
+  // Number('   ') is 0, so without the trim a blank price would count as free
+  if (azn === null || azn === undefined || String(azn).trim() === '') return null
   const value = Number(azn)
   if (!Number.isFinite(value) || value < 0) return null
   return Math.round(value * MONEY_SCALE) // round so 0.1 doesn't turn into 10.000000002
