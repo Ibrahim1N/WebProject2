@@ -23,14 +23,8 @@ export function UserProvider({ children }) {
 
   const users = data?.data ?? []
 
-  const resolvedUserId =
-    loading || !userId
-      ? userId
-      : users.some((item) => item.id === userId)
-        ? userId
-        : null
-
-  const user = users.find((item) => item.id === resolvedUserId) ?? null
+  const user = userId ? (users.find((item) => item.id === userId) ?? null) : null
+  const resolvedUserId = loading ? userId : (user?.id ?? null)
 
   const switchUser = useCallback((id) => {
     const nextId = id || null

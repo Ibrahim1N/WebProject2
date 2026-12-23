@@ -35,3 +35,10 @@ I asked Claude Code to go through the three bonus tasks with me, and we decided 
 It laid out options for the main design questions with its own recommendation for each, and I agreed with all three recommendations. The waiting list is saved in the backend rather than in the browser. When a unit becomes free, the next person sees "Available now" and sends a normal request, so nothing is reserved for them. If the first person needs more units than are free, the offer goes to the next person whose request fits.
 
 Claude Code then read the backend's availability and transaction code and wrote the full proposal document (P01–P11), including the business rules, the endpoint plan and a suggested work split. No code for this bonus has been written yet, because it needs the instructor's approval first.
+## User switcher (feature/user-selection)
+
+I worked with AI to build the user switcher feature in React so users can select a demo user, see their name and roles, and keep the selection across page refreshes. I decided to leave no user selected on initial load, show only the user's name in the dropdown, and show the active user's roles as badges.
+
+The AI wrote the code for `userContext.js`, `UserProvider.jsx`, `useUser.js`, `UserSwitcher.jsx`, and the updates to `main.jsx`, `App.jsx`, and `index.css`. After PR #1 was merged into `main`, I merged `origin/main` into `feature/user-selection` and applied the review feedback.
+
+I checked the feature by running the backend and frontend locally, switching users in the browser, testing page refresh persistence, testing a missing `localStorage` user ID (`usr-999`), and testing error recovery with the **Try again** button after stopping and restarting the backend.

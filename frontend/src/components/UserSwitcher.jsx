@@ -14,16 +14,11 @@ export function UserSwitcher() {
         onChange={(event) => switchUser(event.target.value)}
       >
         <option value="">{loading ? 'Loading users...' : 'Choose a user'}</option>
-        {users.map((item) => {
-          const rolesText = Array.isArray(item.roles) && item.roles.length > 0
-            ? ` (${item.roles.join(', ')})`
-            : ''
-          return (
-            <option key={item.id} value={item.id}>
-              {item.name}{rolesText}
-            </option>
-          )
-        })}
+        {users.map((item) => (
+          <option key={item.id} value={item.id}>
+            {item.name}
+          </option>
+        ))}
       </select>
 
       {error && (
