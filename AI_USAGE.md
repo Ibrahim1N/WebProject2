@@ -22,23 +22,35 @@ To check the setup, I followed the README as a new user would, starting the back
 
 ## The waiting list backend, Bonus 2 (27 December 2026 — Ibrahim)
 
-After the professor approved our proposal, Claude Code compared it with the supplied backend and found three cases it didn't cover. It gave me options for each and I went with its recommendations. A person's place counts only people ahead of them whose dates overlap, someone who has sent a request keeps their offer until the provider answers, and an entry is closed if a confirmed rental is cancelled later.
+I told Claude Code that the professor had approved our proposal. It suggested building the backend part while the page layout was still in progress, and we discussed the design before any code was written. It compared the proposal with the supplied backend and found three cases the proposal didn't cover.
 
-Claude Code wrote the storage changes, the queue calculation, the endpoints, the Swagger description and 14 tests, including the example with Aylin, Murad and Leyla from the proposal. All 32 supplied tests still pass unchanged. One of them expects exactly 28 endpoints in `/openapi.json`, so our new endpoints are shown on the Swagger page but not in that file.
+- **What does "2nd in line" count?** Either only the people ahead whose dates overlap, or everyone waiting for the item. We count only overlapping dates, because someone waiting for January doesn't affect a place in December.
+- **Someone got the offer and sent a request, but the provider hasn't answered. What does the next person see?** Either they keep waiting, or they are told the item is available too. They keep waiting, so two people aren't told the same item is theirs. The downside we accepted is that a slow provider holds up the queue.
+- **A confirmed rental is cancelled later. What happens to the entry?** Either it closes, or it goes back to its old place. It closes, so nobody who cancelled jumps back ahead of others, and they can join again.
+
+Claude Code recommended the first option each time and I agreed with all three.
+
+It then wrote the storage changes, the queue calculation, the endpoints, the Swagger description and 14 tests, including the example with Aylin, Murad and Leyla from the proposal. All 32 supplied tests still pass unchanged. One of them expects exactly 28 endpoints in `/openapi.json`, so our new endpoints are shown on the Swagger page but not in that file.
 
 ## The API client (16 December 2026 — Ibrahim)
 
 Following the plan, I started with the API layer, since every page depends on it. On the `feature/api-client` branch, Claude Code wrote the functions that talk to the backend (`src/api/`), including the part that sends the selected user's ID with each request and turns backend errors into readable messages. It also wrote the `useApi` hook for loading and error states, and helpers for money (qəpik to AZN) and rental dates (inclusive day counting in Baku time). It also ran its own automated checks against the backend.
 
-We then went through three design decisions in the code, and I chose how each should work. First, validation errors are returned field by field (`fieldErrors()`), so forms can show each message under its own input instead of one combined message. Second, `useApi` keeps the previous results visible while the next page or filter loads, so lists don't flash empty. Third, a price of 0 is shown as "Free" by default, to support free lending (CS01). Claude Code then updated the code to match.
+After this first version I asked Claude Code to change how we work: first we discuss a feature, then it writes the code, and then we record the decisions here. We started by going back over three choices in the API client.
+
+- **Error messages.** The code put all validation errors into one combined message. The other option was to return them field by field, so a form can show each message under its own input. I chose field by field, and Claude Code changed the code (`fieldErrors()`).
+- **Loading the next page.** We could keep the old results on screen or clear them and show a spinner. I kept the old results, so lists don't flash empty.
+- **Items that cost 0.** We could show "Free" or "0.00 AZN". I chose "Free", which also fits free lending (CS01).
+
+I also asked whether the project requires code comments. Claude Code said it doesn't, but that short comments on the tricky parts help. I told it to remove the big comment blocks and only leave a few short ones that sound natural.
 
 I read through `client.js` and `useApi.js` until I could explain how they work, ran the linter and a build, and checked the rental calculations against the examples in the instructions: 10 AZN a day for 3 days and 2 units gives 60 AZN, and a same-day rental counts as one day. I also stopped the backend to confirm the app shows a clear "cannot reach the server" message instead of breaking. The pull request is reviewed by a teammate before it is merged.
 
 ## The Bonus 2 proposal (23 December 2026 — Ibrahim)
 
-I asked Claude Code to go through the three bonus tasks with me, and we decided to go for Bonus 2. It suggested several ideas from the instructions and recommended waiting lists, which let students join a queue when an item is fully booked.
+I asked Claude Code to explain the three bonus tasks. It recommended finishing the mandatory part first and then doing Bonus 1, because that reuses the request form. I decided to go for Bonus 2 instead. From the ideas in the instructions, such as rental extensions and damage management, it recommended waiting lists, which let students join a queue when an item is fully booked.
 
-It laid out options for the main design questions with its own recommendation for each, and I agreed with all three recommendations. The waiting list is saved in the backend rather than in the browser. When a unit becomes free, the next person sees "Available now" and sends a normal request, so nothing is reserved for them. If the first person needs more units than are free, the offer goes to the next person whose request fits.
+It wrote the first version of the proposal with its own recommendations for three main questions, and then asked me to confirm or change them. I agreed with all three. The waiting list is saved in the backend rather than in the browser. When a unit becomes free, the next person sees "Available now" and sends a normal request, so nothing is reserved for them. If the first person needs more units than are free, the offer goes to the next person whose request fits.
 
 Claude Code then read the backend's availability and transaction code and wrote the full proposal document (P01–P11), including the business rules, the endpoint plan and a suggested work split. No code for this bonus has been written yet, because it needs the instructor's approval first.
 ## User switcher (feature/user-selection)
