@@ -20,6 +20,12 @@ For the setup, I asked Claude Code to create the React project with Vite and Rea
 
 To check the setup, I followed the README as a new user would, starting the backend and frontend and opening the app in the browser. I also ran a production build and used `git status` to confirm that `node_modules`, the `.env` files and the backend's runtime data are not tracked.
 
+## The waiting list backend, Bonus 2 (27 December 2026 — Ibrahim)
+
+After the professor approved our proposal, Claude Code compared it with the supplied backend and found three cases it didn't cover. It gave me options for each and I went with its recommendations. A person's place counts only people ahead of them whose dates overlap, someone who has sent a request keeps their offer until the provider answers, and an entry is closed if a confirmed rental is cancelled later.
+
+Claude Code wrote the storage changes, the queue calculation, the endpoints, the Swagger description and 14 tests, including the example with Aylin, Murad and Leyla from the proposal. All 32 supplied tests still pass unchanged. One of them expects exactly 28 endpoints in `/openapi.json`, so our new endpoints are shown on the Swagger page but not in that file.
+
 ## The API client (16 December 2026 — Ibrahim)
 
 Following the plan, I started with the API layer, since every page depends on it. On the `feature/api-client` branch, Claude Code wrote the functions that talk to the backend (`src/api/`), including the part that sends the selected user's ID with each request and turns backend errors into readable messages. It also wrote the `useApi` hook for loading and error states, and helpers for money (qəpik to AZN) and rental dates (inclusive day counting in Baku time). It also ran its own automated checks against the backend.
