@@ -30,7 +30,13 @@ I read through `client.js` and `useApi.js` until I could explain how they work, 
 
 ## The listing form (27 December 2026 — Ibrahim)
 
-Claude Code suggested the create and edit listing form as the next task and gave me three design questions with options before writing code. I chose its recommendation for each. A provider picks "Free" or "Paid" first and the price box only shows for "Paid", error messages appear after leaving a field or pressing Save, and a new listing opens its edit page with a reminder to add the available dates.
+The layout wasn't ready yet, so I asked Claude Code to work on something else. It suggested the create and edit listing form, and we went through three questions before it wrote any code.
+
+- **How does a provider set the price?** Either choose "Free" or "Paid" first, or use one price box where 0 means free. We went with choosing first, so nobody lends something for free by accident.
+- **When do error messages appear?** Either after leaving a field and on Save, or only on Save. We show them after leaving a field, so people see mistakes early but not while they are still typing.
+- **What happens after saving a new listing?** Either open its edit page with a reminder to add dates, or go back to "My listings". We open the edit page, because nobody can request an item until it has dates.
+
+I went with its recommendation for all three, and with its suggestion to use one form for both creating and editing.
 
 Claude Code wrote the validation, the form and the page, and tested creating, editing, wrong input, other people's listings and the backend being off. The testing found three bugs in its own code, which it fixed: the new listing page crashed when it opened, very fast clicks on Save created the listing more than once, and the "Changes saved" message could stay on screen for a different listing.
 
