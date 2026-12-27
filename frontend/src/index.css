@@ -21,3 +21,35 @@ body {
   margin: 0 auto;
   padding: 1.5rem 1rem;
 }
+.user-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.user-switcher__selected {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-switcher__roles {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.user-switcher__badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background-color: #e5e7eb;
+}
+
+.user-switcher__error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #b91c1c;
+}
