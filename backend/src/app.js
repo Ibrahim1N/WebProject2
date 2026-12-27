@@ -1,9 +1,11 @@
 import { catalogRoutes } from './catalog.js';
 import { transactionRoutes } from './transactions.js';
+import { waitlistRoutes } from './waitlist.js';
 import { fileURLToPath } from 'node:url';
 import { generateSeed } from '../seeds/generate.js';
 import swagger from 'swagger-ui-express';
 import { openapi } from '../docs/openapi.js';
+import { extendedOpenapi } from '../docs/waitlist.js';
 import express from 'express';
 import cors from 'cors';
 import { join } from 'node:path';
@@ -28,13 +30,14 @@ export async function createApp({ settings = config(), clock = () => new Date(),
   app.use(express.json());
   app.use('/images', express.static(fileURLToPath(new URL('../public/images/', import.meta.url))));
   app.get('/openapi.json', (_req, res) => res.json(openapi));
-  app.use('/api-docs', swagger.serve, swagger.setup(openapi));
+  app.use('/api-docs', swagger.serve, swagger.setup(scenario === 'campus-share' ? extendedOpenapi : openapi));
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
   app.get('/api/meta', (_req, res) => res.json({
     scenario, applicationName: scenarios[scenario], currency: 'AZN', moneyScale: 100, timezone, schemaVersion: 1,
   }));
   app.use('/api', catalogRoutes({ store, scenario, clock, timezone, identity }));
   app.use('/api', transactionRoutes({ store, scenario, clock, timezone, identity }));
+  if (scenario === 'campus-share') app.use('/api', waitlistRoutes({ store, scenario, clock, timezone, identity }));
   app.use((_req, _res, next) => next(new ApiError(404, 'NOT_FOUND', 'Route not found.')));
   app.use((error, _req, res, _next) => {
     const problem = error instanceof ApiError ? error :
