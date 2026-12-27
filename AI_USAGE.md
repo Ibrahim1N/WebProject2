@@ -30,13 +30,17 @@ I read through `client.js` and `useApi.js` until I could explain how they work, 
 
 ## The listing form (27 December 2026 — Ibrahim)
 
-The layout wasn't ready yet, so I asked Claude Code to work on something else. It suggested the create and edit listing form, and we went through three questions before it wrote any code.
+The layout wasn't ready yet, so I asked Claude Code to work on something else. It suggested the create and edit listing form, and we discussed how it should work before it wrote any code.
 
-- **How does a provider set the price?** Either choose "Free" or "Paid" first, or use one price box where 0 means free. We went with choosing first, so nobody lends something for free by accident.
-- **When do error messages appear?** Either after leaving a field and on Save, or only on Save. We show them after leaving a field, so people see mistakes early but not while they are still typing.
-- **What happens after saving a new listing?** Either open its edit page with a reminder to add dates, or go back to "My listings". We open the edit page, because nobody can request an item until it has dates.
+The first question was how a provider sets the price. One price box where 0 means free is simpler, but it's less obvious, and someone could leave it at 0 by mistake. We chose to ask "Free" or "Paid" first and show the price box only for "Paid". Nobody lends something for free by accident, and it's clear that we support both (CS01).
 
-I went with its recommendation for all three, and with its suggestion to use one form for both creating and editing.
+Then we discussed when error messages should appear. Showing them only after pressing Save is simpler, but people find out about their mistakes late. Showing them while someone is still typing would be annoying. We chose the middle way: a message appears after leaving a field, and pressing Save shows all of them.
+
+The last question was where to go after saving a new listing. We could go back to "My listings", but the backend needs the listing to exist before dates can be added, and nobody can request an item without dates. A provider could easily forget that step. We chose to open the edit page with a reminder to add the dates.
+
+We also decided to use one form for both creating and editing, and to fill in the collection location from the provider's profile. The backend has no photo upload, so new listings use the sample picture.
+
+Claude Code brought most of the options and arguments into this discussion and said which one it preferred each time. The choices we ended up with are the ones it preferred.
 
 Claude Code wrote the validation, the form and the page, and tested creating, editing, wrong input, other people's listings and the backend being off. The testing found three bugs in its own code, which it fixed: the new listing page crashed when it opened, very fast clicks on Save created the listing more than once, and the "Changes saved" message could stay on screen for a different listing.
 
