@@ -46,12 +46,16 @@ I checked the feature by running the backend and frontend locally, switching use
 
 ## The Discover page (27 December 2026 — Ibrahim)
 
-Claude Code checked the listing filters in the backend and then asked me three design questions before writing any code.
+Before writing any code, Claude Code checked which filters the backend supports, and we discussed how the page should behave.
 
-- **When do filters apply?** Either immediately, or after pressing an "Apply" button. We went with immediately, with a short pause while typing so it doesn't send a request for every letter.
-- **Where are the filters kept?** Either in the page address or only in React state. We went with the address, because otherwise a refresh or going back from a listing would lose them.
-- **What about items that aren't available?** Either show them with an "Unavailable" label, or hide them. We show them and added an "Available only" checkbox, so people can still save them as favourites or join the waiting list later.
+We started with when the filters should apply. An "Apply" button is simpler to build, but people would have to press it after every change. Applying them immediately feels faster, but the search box could then send a request for every letter. We chose immediately, with a short pause after typing to solve that problem.
 
-I went with its recommendation for all three. It also suggested leaving out a filter for the maximum rental days, because every active listing in the demo data has the same limit of 7 days, and I agreed.
+Then we looked at where to keep the filters. Keeping them only in React state is easier, but a refresh or going back from a listing would lose everything. We chose to keep them in the page address, like `/?search=camera&page=2`, so refreshing, the back button and shared links all keep the search.
+
+The last question was about items that aren't available. We could hide them, but then nobody could save them as a favourite or later join the waiting list we plan for Bonus 2. We chose to show them with an "Unavailable" label and added an "Available only" checkbox for people who don't want to see them.
+
+We also talked about which filters to include. Condition and rental dates are our two filters specific to CampusShare (M02.03). We left out the maximum rental days, because every active listing in the demo data has the same limit of 7 days, so the filter would do nothing.
+
+Claude Code brought most of the options and arguments into this discussion and said which one it preferred each time. The choices we ended up with are the ones it preferred.
 
 Claude Code wrote the `useListingSearch` hook, the filter form, the debounced input, the pagination, the listing card and the page. It tested them against the backend and found and fixed a bug where two price fields changing at the same moment could overwrite each other. It also told me about one limit: once dates are chosen, the backend only returns items that are free on those dates, so unavailable ones are not shown.
