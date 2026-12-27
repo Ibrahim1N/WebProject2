@@ -46,6 +46,12 @@ I checked the feature by running the backend and frontend locally, switching use
 
 ## The Discover page (27 December 2026 — Ibrahim)
 
-Before any code was written, Claude Code laid out three design questions for the Discover page with options and a recommendation for each, and I went with its recommendations. Filters apply immediately, with a short pause while typing in the search box. The filters are kept in the page address, so refreshing, going back and sharing a link all keep them. Items that aren't available stay in the list with an "Unavailable" label, and there is an "Available only" checkbox.
+Claude Code checked the listing filters in the backend and then asked me three design questions before writing any code.
 
-Claude Code wrote the `useListingSearch` hook, the filter form, the debounced input, the pagination, the listing card and the page. It tested them against the backend and found and fixed a bug where two price fields changing at the same moment could overwrite each other.
+- **When do filters apply?** Either immediately, or after pressing an "Apply" button. We went with immediately, with a short pause while typing so it doesn't send a request for every letter.
+- **Where are the filters kept?** Either in the page address or only in React state. We went with the address, because otherwise a refresh or going back from a listing would lose them.
+- **What about items that aren't available?** Either show them with an "Unavailable" label, or hide them. We show them and added an "Available only" checkbox, so people can still save them as favourites or join the waiting list later.
+
+I went with its recommendation for all three. It also suggested leaving out a filter for the maximum rental days, because every active listing in the demo data has the same limit of 7 days, and I agreed.
+
+Claude Code wrote the `useListingSearch` hook, the filter form, the debounced input, the pagination, the listing card and the page. It tested them against the backend and found and fixed a bug where two price fields changing at the same moment could overwrite each other. It also told me about one limit: once dates are chosen, the backend only returns items that are free on those dates, so unavailable ones are not shown.
