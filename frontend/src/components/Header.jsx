@@ -1,7 +1,7 @@
 import { NAV_ITEMS } from '../config/navigation.js'
+import { UserSwitcher } from './UserSwitcher.jsx'
 
-// The buttons do nothing yet. Later each one becomes a <NavLink to={item.path}>,
-// and the empty div on the right gets the user switcher.
+// The buttons do nothing yet. Later each one becomes a <NavLink to={item.path}>.
 function Header() {
   return (
     <header className="header">
@@ -13,7 +13,9 @@ function Header() {
           </button>
         ))}
       </nav>
-      <div className="header-user">{/* user switcher goes here */}</div>
+      <div className="header-user">
+        <UserSwitcher />
+      </div>
     </header>
   )
 }
