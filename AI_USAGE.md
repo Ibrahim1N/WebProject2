@@ -72,3 +72,10 @@ I worked with AI to build the user switcher feature in React so users can select
 The AI wrote the code for `userContext.js`, `UserProvider.jsx`, `useUser.js`, `UserSwitcher.jsx`, and the updates to `main.jsx`, `App.jsx`, and `index.css`. After PR #1 was merged into `main`, I merged `origin/main` into `feature/user-selection` and applied the review feedback.
 
 I checked the feature by running the backend and frontend locally, switching users in the browser, testing page refresh persistence, testing a missing `localStorage` user ID (`usr-999`), and testing error recovery with the **Try again** button after stopping and restarting the backend.
+## Routing (28 December 2026 — Araz)
+
+On the `feature/layout` branch I asked Claude Code how to add React Router: a route for each menu item, real links instead of buttons, and a "not found" page. It first explained the steps and then wrote the code.
+
+Claude Code wrapped the app in `BrowserRouter` in `main.jsx`, defined the routes in `App.jsx` with `Layout` as the parent route, and replaced `children` in `Layout.jsx` with `<Outlet />` so the header stays on every page. It turned the header buttons into `NavLink`s that use the paths from `config/navigation.js`, and added a small style for the active link. It also created `NotFoundPage.jsx` for unknown addresses and empty placeholder pages for My Listings, Favourites, Transactions, Dashboard and Profile.
+
+Claude Code ran the linter and a production build, and both passed.

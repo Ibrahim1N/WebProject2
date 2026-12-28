@@ -37,6 +37,11 @@ body {
   gap: 0.5rem;
 }
 
+/* NavLink adds the "active" class to the link for the current page. */
+.header nav a.active {
+  font-weight: 600;
+}
+
 .header-user {
   margin-left: auto;
 }

@@ -1,16 +1,17 @@
+import { NavLink } from 'react-router-dom'
 import { NAV_ITEMS } from '../config/navigation.js'
 import { UserSwitcher } from './UserSwitcher.jsx'
 
-// The buttons do nothing yet. Later each one becomes a <NavLink to={item.path}>.
+// `end` stops Discover ("/") from counting as active on every other page.
 function Header() {
   return (
     <header className="header">
       <span className="header-brand">CampusShare</span>
       <nav aria-label="Main">
         {NAV_ITEMS.map((item) => (
-          <button key={item.id} type="button">
+          <NavLink key={item.id} to={item.path} end={item.path === '/'}>
             {item.label}
-          </button>
+          </NavLink>
         ))}
       </nav>
       <div className="header-user">
