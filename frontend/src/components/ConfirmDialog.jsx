@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
+import '../styles/confirm-dialog.css'
 
 // render it only while the question is open
-function ConfirmDialog({ title, children, confirmLabel, busy, onConfirm, onCancel }) {
+function ConfirmDialog({ title, children, confirmLabel, cancelLabel = 'Cancel', busy, onConfirm, onCancel }) {
   const dialogRef = useRef(null)
 
   // showModal keeps the focus inside the box, the "open" attribute doesn't
@@ -26,7 +27,7 @@ function ConfirmDialog({ title, children, confirmLabel, busy, onConfirm, onCance
       {children}
       <div className="confirm-dialog-buttons">
         <button type="button" disabled={busy} onClick={onCancel}>
-          Cancel
+          {cancelLabel}
         </button>
         <button type="button" className="button-danger" disabled={busy} onClick={onConfirm}>
           {confirmLabel}
