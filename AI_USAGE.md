@@ -54,6 +54,22 @@ I also asked whether the project requires code comments. Claude Code said it doe
 
 I read through `client.js` and `useApi.js` until I could explain how they work, ran the linter and a build, and checked the rental calculations against the examples in the instructions: 10 AZN a day for 3 days and 2 units gives 60 AZN, and a same-day rental counts as one day. I also stopped the backend to confirm the app shows a clear "cannot reach the server" message instead of breaking. The pull request is reviewed by a teammate before it is merged.
 
+## The listing form (27 December 2026 — Ibrahim)
+
+The layout wasn't ready yet, so I asked Claude Code to work on something else. It suggested the create and edit listing form, and we discussed how it should work before it wrote any code.
+
+The first question was how a provider sets the price. One price box where 0 means free is simpler, but it's less obvious, and someone could leave it at 0 by mistake. We chose to ask "Free" or "Paid" first and show the price box only for "Paid". Nobody lends something for free by accident, and it's clear that we support both (CS01).
+
+Then we discussed when error messages should appear. Showing them only after pressing Save is simpler, but people find out about their mistakes late. Showing them while someone is still typing would be annoying. We chose the middle way: a message appears after leaving a field, and pressing Save shows all of them.
+
+The last question was where to go after saving a new listing. We could go back to "My listings", but the backend needs the listing to exist before dates can be added, and nobody can request an item without dates. A provider could easily forget that step. We chose to open the edit page with a reminder to add the dates.
+
+We also decided to use one form for both creating and editing, and to fill in the collection location from the provider's profile. The backend has no photo upload, so new listings use the sample picture.
+
+Claude Code brought most of the options and arguments into this discussion and said which one it preferred each time. The choices we ended up with are the ones it preferred.
+
+Claude Code wrote the validation, the form and the page, and tested creating, editing, wrong input, other people's listings and the backend being off. The testing found three bugs in its own code, which it fixed: the new listing page crashed when it opened, very fast clicks on Save created the listing more than once, and the "Changes saved" message could stay on screen for a different listing.
+
 ## The Bonus 2 proposal (23 December 2026 — Ibrahim)
 
 I asked Claude Code to explain the three bonus tasks. It recommended finishing the mandatory part first and then doing Bonus 1, because that reuses the request form. I decided to go for Bonus 2 instead. From the ideas in the instructions, such as rental extensions and damage management, it recommended waiting lists, which let students join a queue when an item is fully booked.
@@ -72,3 +88,10 @@ I worked with AI to build the user switcher feature in React so users can select
 The AI wrote the code for `userContext.js`, `UserProvider.jsx`, `useUser.js`, `UserSwitcher.jsx`, and the updates to `main.jsx`, `App.jsx`, and `index.css`. After PR #1 was merged into `main`, I merged `origin/main` into `feature/user-selection` and applied the review feedback.
 
 I checked the feature by running the backend and frontend locally, switching users in the browser, testing page refresh persistence, testing a missing `localStorage` user ID (`usr-999`), and testing error recovery with the **Try again** button after stopping and restarting the backend.
+## Routing (28 December 2026 — Araz)
+
+On the `feature/layout` branch I asked Claude Code how to add React Router: a route for each menu item, real links instead of buttons, and a "not found" page. It first explained the steps and then wrote the code.
+
+Claude Code wrapped the app in `BrowserRouter` in `main.jsx`, defined the routes in `App.jsx` with `Layout` as the parent route, and replaced `children` in `Layout.jsx` with `<Outlet />` so the header stays on every page. It turned the header buttons into `NavLink`s that use the paths from `config/navigation.js`, and added a small style for the active link. It also created `NotFoundPage.jsx` for unknown addresses and empty placeholder pages for My Listings, Favourites, Transactions, Dashboard and Profile.
+
+Claude Code ran the linter and a production build, and both passed.
