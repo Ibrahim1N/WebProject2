@@ -65,6 +65,7 @@ It wrote the first version of the proposal with its own answers to three main qu
 - **What if the first person needs more units than are free?** I agreed that the offer should go to the next person whose request fits, while the first person keeps their place.
 
 Claude Code then read the backend's availability and transaction code and wrote the full proposal document (P01–P11), including the business rules, the endpoint plan and a suggested work split. No code for this bonus has been written yet, because it needs the instructor's approval first.
+
 ## User switcher (feature/user-selection)
 
 I worked with AI to build the user switcher feature in React so users can select a demo user, see their name and roles, and keep the selection across page refreshes. I decided to leave no user selected on initial load, show only the user's name in the dropdown, and show the active user's roles as badges.
@@ -72,3 +73,27 @@ I worked with AI to build the user switcher feature in React so users can select
 The AI wrote the code for `userContext.js`, `UserProvider.jsx`, `useUser.js`, `UserSwitcher.jsx`, and the updates to `main.jsx`, `App.jsx`, and `index.css`. After PR #1 was merged into `main`, I merged `origin/main` into `feature/user-selection` and applied the review feedback.
 
 I checked the feature by running the backend and frontend locally, switching users in the browser, testing page refresh persistence, testing a missing `localStorage` user ID (`usr-999`), and testing error recovery with the **Try again** button after stopping and restarting the backend.
+
+## Routing (28 December 2026 — Araz)
+
+On the `feature/layout` branch I asked Claude Code how to add React Router: a route for each menu item, real links instead of buttons, and a "not found" page. It first explained the steps and then wrote the code.
+
+Claude Code wrapped the app in `BrowserRouter` in `main.jsx`, defined the routes in `App.jsx` with `Layout` as the parent route, and replaced `children` in `Layout.jsx` with `<Outlet />` so the header stays on every page. It turned the header buttons into `NavLink`s that use the paths from `config/navigation.js`, and added a small style for the active link. It also created `NotFoundPage.jsx` for unknown addresses and empty placeholder pages for My Listings, Favourites, Transactions, Dashboard and Profile.
+
+Claude Code ran the linter and a production build, and both passed.
+
+## The Discover page (27 December 2026 — Ibrahim)
+
+Before writing any code, Claude Code checked which filters the backend supports, and we discussed how the page should behave.
+
+We started with when the filters should apply. An "Apply" button is simpler to build, but people would have to press it after every change. Applying them immediately feels faster, but the search box could then send a request for every letter. We chose immediately, with a short pause after typing to solve that problem.
+
+Then we looked at where to keep the filters. Keeping them only in React state is easier, but a refresh or going back from a listing would lose everything. We chose to keep them in the page address, like `/?search=camera&page=2`, so refreshing, the back button and shared links all keep the search.
+
+The last question was about items that aren't available. We could hide them, but then nobody could save them as a favourite or later join the waiting list we plan for Bonus 2. We chose to show them with an "Unavailable" label and added an "Available only" checkbox for people who don't want to see them.
+
+We also talked about which filters to include. Condition and rental dates are our two filters specific to CampusShare (M02.03). We left out the maximum rental days, because every active listing in the demo data has the same limit of 7 days, so the filter would do nothing.
+
+Claude Code brought most of the options and arguments into this discussion and said which one it preferred each time. The choices we ended up with are the ones it preferred.
+
+Claude Code wrote the `useListingSearch` hook, the filter form, the debounced input, the pagination, the listing card and the page. It tested them against the backend and found and fixed a bug where two price fields changing at the same moment could overwrite each other. It also told me about one limit: once dates are chosen, the backend only returns items that are free on those dates, so unavailable ones are not shown.
