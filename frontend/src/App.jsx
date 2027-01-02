@@ -3,6 +3,7 @@ import Layout from './components/Layout.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import DiscoverPage from './pages/DiscoverPage.jsx'
 import FavouritesPage from './pages/FavouritesPage.jsx'
+import ListingFormPage from './pages/ListingFormPage.jsx'
 import MyListingsPage from './pages/MyListingsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
@@ -16,6 +17,8 @@ function App() {
       <Route element={<Layout />}>
         <Route index element={<DiscoverPage />} />
         <Route path="my-listings" element={<MyListingsPage />} />
+        <Route path="my-listings/new" element={<ListingFormPage />} />
+        <Route path="my-listings/:id/edit" element={<ListingFormPage />} />
         <Route path="favourites" element={<FavouritesPage />} />
         <Route path="transactions" element={<TransactionsPage />} />
         <Route path="dashboard" element={<DashboardPage />} />
