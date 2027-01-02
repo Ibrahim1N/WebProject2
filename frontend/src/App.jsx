@@ -7,6 +7,7 @@ import ListingFormPage from './pages/ListingFormPage.jsx'
 import MyListingsPage from './pages/MyListingsPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
+import TransactionDetailsPage from './pages/TransactionDetailsPage.jsx'
 import TransactionsPage from './pages/TransactionsPage.jsx'
 
 // Every page renders inside Layout, so the header stays on screen.
@@ -21,6 +22,7 @@ function App() {
         <Route path="my-listings/:id/edit" element={<ListingFormPage />} />
         <Route path="favourites" element={<FavouritesPage />} />
         <Route path="transactions" element={<TransactionsPage />} />
+        <Route path="transactions/:id" element={<TransactionDetailsPage />} />
         <Route path="dashboard" element={<DashboardPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="*" element={<NotFoundPage />} />
