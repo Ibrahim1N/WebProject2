@@ -1,0 +1,73 @@
+.my-listings {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.my-listings + button,
+.my-listing button {
+  padding: 0.4rem 0.75rem;
+  font: inherit;
+}
+
+.my-listing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.my-listing img {
+  width: 88px;
+  height: 66px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.my-listing-info {
+  flex: 1 1 180px;
+}
+
+.my-listing h2,
+.my-listing p {
+  margin: 0;
+}
+
+.my-listing h2 {
+  font-size: 1.05rem;
+}
+
+.my-listing-status {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: #e5e7eb;
+}
+
+.my-listing-status-active {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.my-listing-status-inactive {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.my-listing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.my-listing-error {
+  flex-basis: 100%;
+  color: #b91c1c;
+}
