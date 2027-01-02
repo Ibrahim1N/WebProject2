@@ -23,7 +23,8 @@ export async function persist(file, data) {
 export function emptyData(scenario, clock) {
   return { metadata: { scenario, schemaVersion: 1, initializedAt: clock().toISOString() },
     users: [], categories: [], listings: [], availability: [], transactions: [], reviews: [],
-    ...(scenario === 'skill-swap' ? { skills: [] } : {}) };
+    ...(scenario === 'skill-swap' ? { skills: [] } : {}),
+    ...(scenario === 'campus-share' ? { waitlistEntries: [] } : {}) };
 }
 
 export async function openStore({ file, scenario, clock, seed = emptyData, save = persist }) {
@@ -35,6 +36,8 @@ export async function openStore({ file, scenario, clock, seed = emptyData, save 
     committed = seed(scenario, clock);
     await save(file, committed);
   }
+  // data files from before the waiting list don't have this collection
+  if (scenario === 'campus-share' && committed) committed.waitlistEntries ??= [];
   if (committed?.metadata?.schemaVersion !== 1 || committed.metadata.scenario !== scenario ||
       !Number.isFinite(Date.parse(committed.metadata.initializedAt)) ||
       Object.keys(emptyData(scenario, clock)).some(key => key !== 'metadata' && !Array.isArray(committed[key]))) {
@@ -67,6 +70,7 @@ export async function openStore({ file, scenario, clock, seed = emptyData, save 
 function validateReferences(db, file) {
   const collections = ['users', 'categories', 'listings', 'availability', 'transactions', 'reviews'];
   if (db.metadata.scenario === 'skill-swap') collections.push('skills');
+  if (db.metadata.scenario === 'campus-share') collections.push('waitlistEntries');
   const indexes = {};
   const incompatible = (collection, reason) => { throw new Error('Incompatible data file: ' + file + ' (' + collection + ': ' + reason + ')'); };
   for (const collection of collections) {
@@ -96,6 +100,13 @@ function validateReferences(db, file) {
         !Array.isArray(row.statusHistory) || row.statusHistory.at(-1)?.status !== row.status ||
         row.statusHistory.some(entry => !indexes.users.has(entry?.changedBy))) {
       incompatible('transactions', 'invalid relationship or status history');
+    }
+  }
+  for (const row of db.waitlistEntries ?? []) {
+    const transaction = row.transactionId === null ? null : indexes.transactions.get(row.transactionId);
+    if (!indexes.listings.has(row.listingId) || !indexes.users.has(row.consumerId) || transaction === undefined ||
+        transaction && (transaction.consumerId !== row.consumerId || transaction.listingId !== row.listingId)) {
+      incompatible('waitlistEntries', 'invalid relationship');
     }
   }
   const reviewed = new Set();
