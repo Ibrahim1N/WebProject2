@@ -1,0 +1,106 @@
+.transaction-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.transaction-tabs a {
+  padding: 0.5rem 0;
+  color: #374151;
+  text-decoration: none;
+}
+
+.transaction-tabs a[aria-current] {
+  border-bottom: 3px solid #166534;
+  font-weight: 600;
+}
+
+.transactions {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transaction {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.transaction h2,
+.transaction p {
+  margin: 0;
+}
+
+.transaction h2 {
+  font-size: 1.05rem;
+}
+
+.transaction-statuses,
+.transaction-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.transaction-actions button {
+  padding: 0.4rem 0.75rem;
+  font: inherit;
+}
+
+.transaction-status {
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  background: #e5e7eb;
+}
+
+.transaction-status-pending {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.transaction-status-confirmed,
+.transaction-status-in_progress {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.transaction-status-late {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.transaction-warning {
+  color: #b91c1c;
+}
+
+.transaction-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+}
+
+.transaction-facts dt {
+  color: #4b5563;
+}
+
+.transaction-facts dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.transaction-history {
+  padding-left: 1.25rem;
+}
