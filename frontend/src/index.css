@@ -52,11 +52,6 @@ body {
   gap: 1rem;
 }
 
-.listing-card {
-  min-height: 220px;
-  border: 1px dashed #9ca3af;
-}
-
 .user-switcher {
   display: flex;
   flex-wrap: wrap;
