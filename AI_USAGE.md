@@ -82,6 +82,20 @@ The last question was what to show for each item. I chose the picture, name, pri
 
 Claude Code wrote the page, the rows and the confirmation box. It tested pausing, activating and archiving, fast double clicks, switching users, a user who isn't a provider, a phone-sized screen and the backend being off. It also tried to archive an item with an open rental. The backend refuses that, and the page explains why.
 
+## The Transactions pages (2 January 2027 — Ibrahim)
+
+Claude Code described this part with an example: someone wants to rent my tent, I accept or reject the request, and later I mark the tent as collected and returned. It asked me three questions and again didn't say which options it preferred.
+
+The first question was how to arrange things when someone both lends and rents. Everything could be in one list with labels, or there could be separate lists. I said that requests for my items and my own rentals should be separate.
+
+The second was what should happen when a provider clicks "Reject". It could happen straight away, ask first, or also let the provider write a reason. I chose to ask if they are sure. Claude Code used the same box for withdrawing a request and cancelling a rental, because those can't be undone either.
+
+The last question was where to show the full details of a rental. They could open inside the list or on a separate page. I chose a separate page.
+
+Before building it, Claude Code read the backend's rules, and two of them changed the design. An item can only be marked as collected on its rental dates, so on other days that button is disabled and the page says why. Accepting a request can also fail if another request took the last units first, because pending requests don't reserve anything. The page then says how many were requested and how many are still free.
+
+Claude Code wrote the pages and tested a full rental from request to return, rejecting, withdrawing and cancelling. It also tested two requests for the same units, an overdue item, a rental the other person had already changed, a user who isn't part of the rental, a phone-sized screen and failed requests to the backend.
+
 ## The Bonus 2 proposal (23 December 2026 — Ibrahim)
 
 I asked Claude Code to explain the three bonus tasks. It recommended finishing the mandatory part first and then doing Bonus 1, because that reuses the request form. I decided to go for Bonus 2 instead. From the ideas in the instructions, such as rental extensions and damage management, it recommended waiting lists, which let students join a queue when an item is fully booked.
