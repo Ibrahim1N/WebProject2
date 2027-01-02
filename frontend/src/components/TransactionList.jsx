@@ -4,7 +4,8 @@ import { formatDate } from '../utils/dates.js'
 import { formatMoney } from '../utils/money.js'
 import TransactionStatus from './TransactionStatus.jsx'
 
-function TransactionList({ transactions }) {
+// heading keeps the heading levels in order on pages that have their own h2
+function TransactionList({ transactions, heading: Heading = 'h2' }) {
   const { users, userId } = useUser()
   const nameOf = (id) => users.find((user) => user.id === id)?.name ?? 'Unknown user'
 
@@ -15,9 +16,9 @@ function TransactionList({ transactions }) {
         return (
           <li key={id} className="transaction">
             <div>
-              <h2>
+              <Heading>
                 <Link to={`/transactions/${id}`}>{listingSnapshot.title}</Link>
-              </h2>
+              </Heading>
               <p>{providerId === userId ? `Requested by ${nameOf(consumerId)}` : `From ${nameOf(providerId)}`}</p>
               <p>
                 {formatDate(requestDetails.startDate)} – {formatDate(requestDetails.endDate)} · Quantity: {quantity} ·{' '}

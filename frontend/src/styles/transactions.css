@@ -38,11 +38,13 @@
 }
 
 .transaction h2,
+.transaction h3,
 .transaction p {
   margin: 0;
 }
 
-.transaction h2 {
+.transaction h2,
+.transaction h3 {
   font-size: 1.05rem;
 }
 
