@@ -70,6 +70,18 @@ Claude Code brought most of the options and arguments into this discussion and s
 
 Claude Code wrote the validation, the form and the page, and tested creating, editing, wrong input, other people's listings and the backend being off. The testing found three bugs in its own code, which it fixed: the new listing page crashed when it opened, very fast clicks on Save created the listing more than once, and the "Changes saved" message could stay on screen for a different listing.
 
+## The My Listings page (2 January 2027 — Ibrahim)
+
+Claude Code started by asking me three questions about this page. This time I asked it to explain them again, because I didn't understand what we were deciding. It described the page with an example of someone who lends a camera, a tent and a calculator, listed the options, and asked for my choice without saying which one it preferred.
+
+The first question was how the items should be arranged: everything in one list, a separate tab for each status, or active and paused items together with the archived ones behind a button. I chose to show active and paused together.
+
+The second was what should happen when someone clicks "Archive". It could archive the item straight away, which is faster, or ask first. I said that asking for confirmation is safer. I also asked why an item can't be un-archived. Claude Code read the backend code and found that the backend refuses every change to an archived listing, even from its owner, and has no action to restore one. So we can't offer it in the frontend. Because of my question, it made the confirmation box explain what archiving means and suggest pausing the item instead if it's only for a while.
+
+The last question was what to show for each item. I chose the picture, name, price, status and how many I have.
+
+Claude Code wrote the page, the rows and the confirmation box. It tested pausing, activating and archiving, fast double clicks, switching users, a user who isn't a provider, a phone-sized screen and the backend being off. It also tried to archive an item with an open rental. The backend refuses that, and the page explains why.
+
 ## The Bonus 2 proposal (23 December 2026 — Ibrahim)
 
 I asked Claude Code to explain the three bonus tasks. It recommended finishing the mandatory part first and then doing Bonus 1, because that reuses the request form. I decided to go for Bonus 2 instead. From the ideas in the instructions, such as rental extensions and damage management, it recommended waiting lists, which let students join a queue when an item is fully booked.
