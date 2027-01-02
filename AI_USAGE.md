@@ -96,6 +96,18 @@ Before building it, Claude Code read the backend's rules, and two of them change
 
 Claude Code wrote the pages and tested a full rental from request to return, rejecting, withdrawing and cancelling. It also tested two requests for the same units, an overdue item, a rental the other person had already changed, a user who isn't part of the rental, a phone-sized screen and failed requests to the backend.
 
+## The Dashboard (2 January 2027 — Ibrahim)
+
+Claude Code explained the dashboard as the page I would open first to see what's going on, and asked me three questions about it without saying which options it preferred.
+
+The first question was whether the things I need to do or the numbers should be at the top. I said that urgent requests need to be on top. So the page starts with "Needs your attention", which shows requests waiting for my answer and overdue rentals.
+
+The second was which numbers to show. Claude Code suggested six: items lent, items borrowed, money earned, money spent, upcoming returns and overdue items. I thought they were fine, so we used all of them.
+
+The last question was when money should count as earned: as soon as the provider accepts the request, or only when the item has been returned. I said it's better when it is returned. Claude Code agreed, because a rental can still be cancelled after it was accepted. It used the same rule for money spent, and the page says so under the numbers.
+
+Claude Code wrote the page, including the filters and sorting for past rentals. The backend sends at most 100 transactions at a time, so the page loads all of them before it calculates anything. To test it, Claude Code calculated the numbers for three users separately and compared them with the page. It also tested the filters, the sorting, a phone-sized screen and failed requests to the backend.
+
 ## The Bonus 2 proposal (23 December 2026 — Ibrahim)
 
 I asked Claude Code to explain the three bonus tasks. It recommended finishing the mandatory part first and then doing Bonus 1, because that reuses the request form. I decided to go for Bonus 2 instead. From the ideas in the instructions, such as rental extensions and damage management, it recommended waiting lists, which let students join a queue when an item is fully booked.
